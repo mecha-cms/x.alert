@@ -15,7 +15,7 @@ function y__alert($y) {
 \Hook::set('y.alert', __NAMESPACE__ . "\\y__alert", 2);
 
 // Set default alert layout if `.\lot\y\*\alert.php` file does not exist
-if (\class_exists("\\Layout") && !\Layout::of('alert')) {
+if (\class_exists("\\Layout") && !\Layout::has('alert')) {
     \Layout::set('alert', static function (string $key, array $lot = []) {
         return new \HTML(\Hook::fire('y.' . $key, [[false, \Alert::get(), []], $lot]), true);
     });
